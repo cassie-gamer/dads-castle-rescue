@@ -112,6 +112,16 @@ public class DadKnight : MonoBehaviour
         hearts = Mathf.Min(maxHearts, hearts + 1);
     }
 
+    /// <summary>
+    /// A medkit fully heals Dad — back to ALL 10 hearts, no matter
+    /// how many hearts he had lost. (The user asked for it: after
+    /// Dad defeats a creature, he gets a medkit that fully heals him.)
+    /// </summary>
+    public void FullHeal()
+    {
+        hearts = maxHearts;
+    }
+
     public void GiveShield()
     {
         hasShield = true;
