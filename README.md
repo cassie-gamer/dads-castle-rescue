@@ -18,6 +18,8 @@ All 5 boss kings are now huge scary 3-D monsters, so scary they give you nightma
 
 Gameplay stays the same: 5 stages, 4 keys per stage (20 in all), hearts, shields, sword swing or jump-on-head boss battles, and the door only opens after the keys are collected AND the boss is defeated.
 
+**Dad has full health with 10 hearts!** Dad now starts every game — and every retry — with all 10 hearts full, shown as 10 red hearts in the HUD, and heart pickups heal him up toward 10.
+
 ## Story
 
 Light fury is waiting at the top of the tallest castle tower, waving for help. Dad puts on his knight armour, grabs his sword, and climbs up to save her — through the Castle Gardens, across the Great Hall, through the Tiger Jungle, over the Castle Moat, and all the way up the Dragon Tower.
@@ -43,7 +45,7 @@ The door to the next stage — and the win zone at the top — only opens after 
 - **Dodge:** spiked rolling barrels — they cost Dad a heart if they bump him
 - **Scary slimes:** dark fanged blobs with one giant glowing eye and spikes on their backs — they only bounce Dad gently and never hurt him, but when Dad gets close they hop after him and turn to face him
 - **Watch out — the monsters chase you!** Once a boss fight starts, the boss hunts Dad across the whole stage, so keep moving and strike back with your sword!
-- **Hearts:** grab them to heal a heart
+- **Hearts:** grab them to heal a heart, up to a full 10 hearts — Dad starts every game and every retry with all 10 hearts full
 - **Magic shields:** grab one and Dad is protected for a while
 
 ## The ending
@@ -59,7 +61,7 @@ At the top of the Dragon Tower, Dad finds light fury waving. Hugs, confetti, and
 
 ## Scripts
 
-- `Assets/Scripts/DadKnight.cs` — Dad runs, jumps, takes hits, heals, and cheers
+- `Assets/Scripts/DadKnight.cs` — Dad runs, jumps, takes hits, heals, and cheers — now with full health: 10 hearts, starting full every game and every retry, and heart pickups heal up toward 10
 - `Assets/Scripts/KeyCollector.cs` — golden keys, hearts, and magic shields
 - `Assets/Scripts/BarrelHazard.cs` — rolling barrels and friendly bouncy slimes
 - `Assets/Scripts/CastleBoss.cs` — the 5 boss kings: King Frog (10 hits), Lion King (11 hits), Tiger King (12 hits), Shark King (13 hits), Nightmare Dragon King — Strongest of All (20 hits), now scary 3-D monsters, bigger and faster than ever — and once a boss fight starts, the boss chases Dad across the whole stage
