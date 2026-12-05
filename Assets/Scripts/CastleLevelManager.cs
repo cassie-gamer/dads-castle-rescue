@@ -10,11 +10,11 @@ using UnityEngine.SceneManagement;
 /// Dad in 3-D. Gameplay stays exactly the same as before.
 /// 5 stages, 4 golden keys in each stage (20 in all).
 /// Every stage ends with a different boss king (see CastleBoss.cs):
-///   Stage 1 — Castle Gardens vs King Frog   (3 hits, hopping)
-///   Stage 2 — The Great Hall  vs Lion King  (3 hits, prowling)
-///   Stage 3 — Tiger Jungle    vs Tiger King (4 hits, fast dashing)
-///   Stage 4 — The Castle Moat vs Shark King (4 hits, sliding / splashing)
-///   Stage 5 — The Dragon Tower vs Dragon King (5 hits, flying, fire puffs)
+///   Stage 1 — Castle Gardens vs King Frog   (10 hits, hopping)
+///   Stage 2 — The Great Hall  vs Lion King  (11 hits, prowling)
+///   Stage 3 — Tiger Jungle    vs Tiger King (12 hits, fast dashing)
+///   Stage 4 — The Castle Moat vs Shark King (13 hits, sliding / splashing)
+///   Stage 5 — The Dragon Tower vs Nightmare Dragon King (20 hits, flying, fire puffs)
 /// Each boss wears a golden crown and has a name-and-hearts health bar.
 /// Dad beats a boss with a sword swing (SWORD button / X key) or by
 /// jumping on its head.
@@ -22,6 +22,10 @@ using UnityEngine.SceneManagement;
 /// the boss is defeated. On the top of the Dragon Tower Dad finds
 /// light fury waving, and the game ends with hugs and a
 /// "Best Dad in the Whole Kingdom!" trophy.
+/// STAGE 5 HEARTS: in Stage 5 (The Dragon Tower) Dad gets 15 hearts
+/// instead of 10 — his max health rises to 15, full, when Stage 5
+/// loads, and heart pickups and medkits heal up to 15 there.
+/// Stages 1-4 stay at 10 hearts.
 /// </summary>
 public class CastleLevelManager : MonoBehaviour
 {
@@ -33,7 +37,7 @@ public class CastleLevelManager : MonoBehaviour
 
     [Header("Boss king in each stage")]
     public string[] bossNames = { "King Frog", "Lion King", "Tiger King", "Shark King", "Dragon King" };
-    public int[] bossHits = { 3, 3, 4, 4, 5 };
+    public int[] bossHits = { 10, 11, 12, 13, 20 };
 
     [Header("Full 3-D haunted castle scene")]
     public bool is3D = true;
@@ -72,6 +76,16 @@ public class CastleLevelManager : MonoBehaviour
             RenderSettings.fogDensity = fogDensity;
             RenderSettings.fogColor = new Color(0.05f, 0.05f, 0.1f);
             if (moonlight != null) moonlight.color = new Color(0.7f, 0.8f, 1f);
+        }
+        // STAGE 5 HEARTS: in Stage 5 (The Dragon Tower) Dad gets
+        // 15 hearts instead of 10! His max health rises to 15, full,
+        // and heart pickups and medkits heal up to 15 there.
+        // Stages 1-4 stay at 10 hearts. (All Awakes run before any
+        // Start in Unity, so Dad's hearts are already set by now.)
+        if (levelIndex == 4)
+        {
+            DadKnight dad = FindObjectOfType<DadKnight>();
+            if (dad != null) dad.SetStageFiveHearts();
         }
     }
 
