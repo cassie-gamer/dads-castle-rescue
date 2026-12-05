@@ -21,8 +21,13 @@ public class DadKnight : MonoBehaviour
     // 10 hearts full, and heart pickups heal him up toward 10.
     // (Awake() sets hearts = maxHearts, so a level restart after
     // losing all hearts also starts him back at a full 10.)
+    // In Stage 5 (The Dragon Tower) he gets 15 hearts instead —
+    // see SetStageFiveHearts(), called by CastleLevelManager.
     public int maxHearts = 10;
     public int hearts = 10;
+
+    [Header("Stage 5 hearts — 15 instead of 10!")]
+    public int stage5MaxHearts = 15;
 
     [Header("Magic shield")]
     public float shieldTime = 5f;
@@ -113,12 +118,26 @@ public class DadKnight : MonoBehaviour
     }
 
     /// <summary>
-    /// A medkit fully heals Dad — back to ALL 10 hearts, no matter
+    /// A medkit fully heals Dad — back to ALL his hearts, no matter
     /// how many hearts he had lost. (The user asked for it: after
     /// Dad defeats a creature, he gets a medkit that fully heals him.)
+    /// In Stage 5 that means a full 15 hearts, because maxHearts is 15 there.
     /// </summary>
     public void FullHeal()
     {
+        hearts = maxHearts;
+    }
+
+    /// <summary>
+    /// Stage 5 (The Dragon Tower) gives Dad 15 hearts instead of 10!
+    /// Called by CastleLevelManager when Stage 5 loads. Dad's max
+    /// health rises to 15, FULL — and heart pickups (HealHeart) and
+    /// medkits (FullHeal) heal up to 15 there, because they both cap
+    /// at maxHearts. Stages 1-4 stay at 10 hearts.
+    /// </summary>
+    public void SetStageFiveHearts()
+    {
+        maxHearts = stage5MaxHearts;
         hearts = maxHearts;
     }
 
