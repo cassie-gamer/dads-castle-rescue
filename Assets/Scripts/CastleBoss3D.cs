@@ -263,6 +263,9 @@ public class CastleBoss3D : MonoBehaviour
     void Defeat()
     {
         isDead = true;
+        // A medkit drops where the boss fell — grab it and Dad is
+        // fully healed back to all 10 hearts!
+        MedKit.SpawnMedKit(transform.position);
         // Sparkle burst + fanfare happen in the web version; in Unity,
         // play a particle burst here and tell the level manager.
         var level = FindObjectOfType<CastleLevelManager>();
