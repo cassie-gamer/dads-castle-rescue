@@ -2,6 +2,9 @@ using UnityEngine;
 
 /// <summary>
 /// Dad's Castle Rescue — the 5 boss kings.
+/// FULL 3-D NIGHTMARE EDITION: every boss is now a huge scary 3-D
+/// monster — bulging glowing red eyes, needle fangs, horns, claws and
+/// a roar — so scary they give you nightmares (the user asked for it!).
 /// Every stage ends with a different boss wearing a golden crown.
 /// Dad beats a boss with a sword swing (SWORD button / X key) or by
 /// jumping on its head. Each hit takes away one heart from the boss.
@@ -33,6 +36,17 @@ public class CastleBoss : MonoBehaviour
     public string bossName = "King Frog";
     public bool wearsGoldenCrown = true; // every boss king wears one!
 
+    [Header("Nightmare 3-D look — scary on purpose!")]
+    public bool isScary3D = true;
+    public Color eyeGlowColor = Color.red; // bulging glowing red eyes
+    public bool hasClaws = true;
+    public bool hasHorns = false;   // Dragon King: true
+    public bool hasWings = false;   // Dragon King: true, torn wings
+    public bool hasSpikedMane = false; // Lion King: true
+    public int rowsOfTeeth = 1;     // Shark King: 3 rows of razor teeth
+    public float scaryScale = 3f;   // huge — much bigger than Dad
+    public AudioClip roarClip;      // scary roar when the fight starts
+
     [Header("Health — hearts shown in the name-and-hearts bar")]
     public int hitsToBeat = 3;
     public int hitsRemaining;
@@ -54,16 +68,25 @@ public class CastleBoss : MonoBehaviour
     {
         // Hits per boss, exactly as the player asked for:
         // Frog 3, Lion 3, Tiger 4, Shark 4, Dragon 5.
+        // Scary 3-D traits, exactly as the player asked for:
+        // Frog: bulging red eyes + needle teeth. Lion: spiked mane + fangs.
+        // Tiger: saber fangs + dash. Shark: 3 rows of razor teeth.
+        // Dragon: colossal, flying, horns, torn wings, glowing fire nostrils.
         switch (king)
         {
-            case BossKing.KingFrog:  hitsToBeat = 3; bossName = "King Frog";   break;
-            case BossKing.LionKing:  hitsToBeat = 3; bossName = "Lion King";   break;
-            case BossKing.TigerKing: hitsToBeat = 4; bossName = "Tiger King";  break;
-            case BossKing.SharkKing: hitsToBeat = 4; bossName = "Shark King";  break;
-            case BossKing.DragonKing: hitsToBeat = 5; bossName = "Dragon King"; break;
+            case BossKing.KingFrog:  hitsToBeat = 3; bossName = "King Frog";   rowsOfTeeth = 1; break;
+            case BossKing.LionKing:  hitsToBeat = 3; bossName = "Lion King";   hasSpikedMane = true; rowsOfTeeth = 1; break;
+            case BossKing.TigerKing: hitsToBeat = 4; bossName = "Tiger King";  rowsOfTeeth = 1; break;
+            case BossKing.SharkKing: hitsToBeat = 4; bossName = "Shark King";  rowsOfTeeth = 3; break;
+            case BossKing.DragonKing: hitsToBeat = 5; bossName = "Dragon King"; hasHorns = true; hasWings = true; rowsOfTeeth = 2; break;
         }
         hitsRemaining = hitsToBeat;
         IsDefeated = false;
+        // Make the boss huge in 3-D, and let out a scary roar.
+        if (isScary3D) transform.localScale = Vector3.one * scaryScale;
+        var roar = GetComponent<AudioSource>();
+        if (roar == null) roar = gameObject.AddComponent<AudioSource>();
+        if (roarClip != null) roar.PlayOneShot(roarClip);
         UpdateHealthBar();
     }
 
