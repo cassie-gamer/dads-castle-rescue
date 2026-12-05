@@ -8,7 +8,9 @@ Dad the Brave Knight must climb the castle and rescue light fury from the top of
 
 The user asked for it to be scary and 3-D — so it is now a **full 3-D game in a dark haunted castle**, with moonlight, fog, dead trees outside, stone floors, raised castle walls, torch lighting and shadows, and a camera that follows Dad in 3-D.
 
-All 5 boss kings are now huge scary 3-D monsters, so scary they give you nightmares: King Frog (bulging red eyes, needle teeth), Lion King (spiked mane, fangs), Tiger King (saber fangs, dash), Shark King (three rows of razor teeth), Dragon King (colossal, flying, horns, torn wings, glowing fire nostrils). Each wears a golden crown, has claws and a boss health bar, and roars.
+All 5 boss kings are now huge scary 3-D monsters, so scary they give you nightmares: King Frog (bulging red eyes, needle teeth), Lion King (spiked mane, fangs), Tiger King (saber fangs, dash), Shark King (three rows of razor teeth), Nightmare Dragon King — Strongest of All (colossal, flying, horns, torn wings, glowing fire nostrils). Each wears a golden crown, has claws and a boss health bar, and roars.
+
+**The animals are stronger than ever:** every boss is bigger and faster and takes more hits to beat than before — King Frog 10 hits, Lion King 11 hits, Tiger King 12 hits, Shark King 13 hits — and the Nightmare Dragon King is the strongest of all, stronger than anything else: 20 hits to beat! He still swoops low enough for Dad to reach him with his sword and jump-on-head stomps.
 
 **All creatures are scary too:** the slimes are dark fanged blobs with one giant glowing eye and spikes on their backs (they still only bounce Dad gently and never hurt him), and the barrels are spiked rolling barrels.
 
@@ -20,11 +22,11 @@ Light fury is waiting at the top of the tallest castle tower, waving for help. D
 
 ## Stages (4 golden keys in each stage — 20 in all)
 
-1. **Castle Gardens** — collect 4 golden keys, then defeat scary **King Frog** (3 hits, hopping, bulging red eyes, needle teeth)
-2. **The Great Hall** — collect 4 golden keys, then defeat scary **Lion King** (3 hits, prowling, spiked mane, fangs)
-3. **Tiger Jungle** — collect 4 golden keys, then defeat scary **Tiger King** (4 hits, fast dashing, saber fangs)
-4. **The Castle Moat** — collect 4 golden keys, then defeat scary **Shark King** (4 hits, sliding and splashing, three rows of razor teeth)
-5. **The Dragon Tower** — collect 4 golden keys, then defeat scary **Dragon King** (5 hits, flying, horns, torn wings, glowing fire nostrils)
+1. **Castle Gardens** — collect 4 golden keys, then defeat scary **King Frog** (10 hits, hopping, bulging red eyes, needle teeth)
+2. **The Great Hall** — collect 4 golden keys, then defeat scary **Lion King** (11 hits, prowling, spiked mane, fangs)
+3. **Tiger Jungle** — collect 4 golden keys, then defeat scary **Tiger King** (12 hits, fast dashing, saber fangs)
+4. **The Castle Moat** — collect 4 golden keys, then defeat scary **Shark King** (13 hits, sliding and splashing, three rows of razor teeth)
+5. **The Dragon Tower** — collect 4 golden keys, then defeat scary **Nightmare Dragon King — Strongest of All** (20 hits, flying, horns, torn wings, glowing fire nostrils)
 
 Each boss wears a golden crown and has a name-and-hearts health bar. Dad beats a boss with a sword swing (SWORD button / X key) or by jumping on its head.
 
@@ -57,11 +59,12 @@ At the top of the Dragon Tower, Dad finds light fury waving. Hugs, confetti, and
 - `Assets/Scripts/DadKnight.cs` — Dad runs, jumps, takes hits, heals, and cheers
 - `Assets/Scripts/KeyCollector.cs` — golden keys, hearts, and magic shields
 - `Assets/Scripts/BarrelHazard.cs` — rolling barrels and friendly bouncy slimes
-- `Assets/Scripts/CastleBoss.cs` — the 5 boss kings: King Frog, Lion King, Tiger King, Shark King, Dragon King (now scary 3-D monsters)
-- `Assets/Scripts/CastleBoss3D.cs` — huge scary 3-D boss monsters with glowing red eyes, fangs, horns, claws and roars
+- `Assets/Scripts/CastleBoss.cs` — the 5 boss kings: King Frog (10 hits), Lion King (11 hits), Tiger King (12 hits), Shark King (13 hits), Nightmare Dragon King — Strongest of All (20 hits), now scary 3-D monsters, bigger and faster than ever
+- `Assets/Scripts/CastleBoss3D.cs` — huge scary 3-D boss monsters with glowing red eyes, fangs, horns, claws and roars; the Nightmare Dragon King is the biggest, fastest and strongest of all
 - `Assets/Scripts/ScaryCreatures3D.cs` — dark fanged slimes with a giant glowing eye and spiked barrels
 - `Assets/Scripts/CastleLevelManager.cs` — 5 stages, 4 keys per stage, boss battles, rescue and win, plus the full 3-D haunted castle scene (moonlight, fog, dead trees)
 
 ## Playable web version
 
 A playable web version of this game is the `dad-s-castle-rescue` web artifact.
+
