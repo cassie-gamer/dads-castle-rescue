@@ -7,12 +7,15 @@
 // jumping on their head. No boss is unbeatable.
 //
 // Bosses (hit points match the web version):
-//   Stage 1 — King Frog, 3 hits, bulging red eyes, needle teeth, huge hops
-//   Stage 2 — Lion King, 3 hits, spiked mane, fangs, prowling pounce
-//   Stage 3 — Tiger King, 4 hits, saber fangs, fast dash
-//   Stage 4 — Shark King, 4 hits, three rows of razor teeth, sliding splash
-//   Stage 5 — Dragon King, 5 hits, colossal, flying, horns, torn wings,
-//              glowing fire nostrils
+//   All the animal bosses are stronger than ever — bigger and faster —
+//   and the dragon is the strongest of all, stronger than anything else.
+//   Stage 1 — King Frog, 10 hits, bulging red eyes, needle teeth, huge hops
+//   Stage 2 — Lion King, 11 hits, spiked mane, fangs, prowling pounce
+//   Stage 3 — Tiger King, 12 hits, saber fangs, fast dash
+//   Stage 4 — Shark King, 13 hits, three rows of razor teeth, sliding splash
+//   Stage 5 — Nightmare Dragon King — Strongest of All, 20 hits, colossal,
+//              flying, horns, torn wings, glowing fire nostrils. He swoops
+//              low enough for Dad to reach him with sword and stomps.
 //
 // 3-D setup notes (see CastleLevelManager.cs for the scene):
 //   * Bosses are built from 3-D primitives (spheres, boxes, cones) with
@@ -34,10 +37,10 @@ public class CastleBoss3D : MonoBehaviour
 
     [Header("Nightmare look")]
     public string bossName = "King Frog";
-    public int maxHits = 3;                 // 3 / 3 / 4 / 4 / 5
+    public int maxHits = 10;                // 10 / 11 / 12 / 13 / 20
     public Color bodyColor = new Color(0.12f, 0.35f, 0.12f);
     public Color eyeGlowColor = Color.red;  // bulging glowing red eyes
-    public float bossScale = 3f;            // huge — much bigger than Dad
+    public float bossScale = 3.5f;          // huge — much bigger than Dad
     public bool hasHorns = false;
     public bool hasWings = false;
     public bool hasSpikedMane = false;
@@ -60,6 +63,18 @@ public class CastleBoss3D : MonoBehaviour
 
     void Start()
     {
+        // Stronger than ever, exactly as the player asked for:
+        // Frog 10, Lion 11, Tiger 12, Shark 13, and the Nightmare
+        // Dragon King 20 — the strongest of all, bigger and faster
+        // than any other boss.
+        switch (kind)
+        {
+            case BossKind.Frog:  maxHits = 10; bossName = "King Frog";   bossScale = 3.5f; moveSpeed = 3f; break;
+            case BossKind.Lion:  maxHits = 11; bossName = "Lion King";   bossScale = 3.5f; moveSpeed = 3.5f; hasSpikedMane = true; break;
+            case BossKind.Tiger: maxHits = 12; bossName = "Tiger King";  bossScale = 4f;   moveSpeed = 4.5f; break;
+            case BossKind.Shark: maxHits = 13; bossName = "Shark King";  bossScale = 4f;   moveSpeed = 4f; rowsOfTeeth = 3; break;
+            case BossKind.Dragon: maxHits = 20; bossName = "Nightmare Dragon King — Strongest of All"; bossScale = 5f; moveSpeed = 5f; hasHorns = true; hasWings = true; break;
+        }
         hitsLeft = maxHits;
         startPos = transform.position;
         transform.localScale = Vector3.one * bossScale;
@@ -119,11 +134,13 @@ public class CastleBoss3D : MonoBehaviour
                     transform.Rotate(0f, 180f, 0f);
                 break;
             case BossKind.Dragon:
-                // Flies in a circle above Dad, swooping down.
+                // Flies in a fast circle, swooping LOW — down to about
+                // Dad's height — so Dad can still reach the Nightmare
+                // Dragon King with sword swings and jump-on-head stomps.
                 transform.position = startPos + new Vector3(
-                    Mathf.Sin(Time.time * 0.6f) * 5f,
-                    3f + Mathf.Sin(Time.time * 1.2f) * 1.5f,
-                    Mathf.Cos(Time.time * 0.6f) * 3f);
+                    Mathf.Sin(Time.time * 0.9f) * 5f,
+                    1.5f + Mathf.Sin(Time.time * 1.2f) * 1f,
+                    Mathf.Cos(Time.time * 0.9f) * 3f);
                 break;
         }
     }
@@ -178,3 +195,4 @@ public class CastleBoss3D : MonoBehaviour
         if (dadKnight != null) dadKnight.TakeHit();
     }
 }
+
