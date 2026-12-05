@@ -11,6 +11,12 @@
 //     around them. They still roll down the platforms and cost Dad a
 //     heart if they hit him, unless he has a magic shield.
 //
+// THE SCARY SLIMES CAN BE DEFEATED NOW! (the user asked for it)
+// Dad can beat a slime with a sword swing (SWORD button / X key) or
+// by jumping on its head — 2 hits and the slime pops! When a slime
+// is defeated, a medkit drops: grab it and Dad is FULLY healed back
+// to all 10 hearts. Boss kings drop a medkit too (see CastleBoss).
+//
 // THE SCARY SLIMES CHASE DAD TOO! (the user asked for it)
 // When Dad gets near a slime, it stops bouncing in place — it hops
 // TOWARD him and turns to face him, its giant glowing eye locked
@@ -33,6 +39,11 @@ public class ScaryCreatures3D : MonoBehaviour
     public float bounceHeight = 1.2f;
     public float bounceSpeed = 2f;
 
+    [Header("Beating a slime — sword or stomp!")]
+    public int hitsToBeatSlime = 2; // 2 sword hits or 2 stomps and the slime pops!
+    public int hitsLeft;
+    public bool isDefeated = false;
+
     [Header("Slime chase — the slimes chase Dad too!")]
     public float chaseRange = 6f;     // a slime chases Dad when he gets this close
     public float chaseSpeed = 2.5f;   // how fast it hops after Dad
@@ -49,12 +60,15 @@ public class ScaryCreatures3D : MonoBehaviour
     void Start()
     {
         startPos = transform.position;
+        hitsLeft = hitsToBeatSlime;
+        isDefeated = false;
         var dadObject = GameObject.FindWithTag("Player");
         if (dadObject != null) dad = dadObject.transform;
     }
 
     void Update()
     {
+        if (isDefeated) return;
         if (isSlime)
         {
             // Is Dad close enough to chase? The slime's giant glowing
@@ -117,12 +131,47 @@ public class ScaryCreatures3D : MonoBehaviour
         }
     }
 
+    /// <summary>Called when Dad's sword swing hits the slime.</summary>
+    public void SwordHit()
+    {
+        TakeHit();
+    }
+
+    /// <summary>Called when Dad jumps on the slime's head.</summary>
+    public void Stomp()
+    {
+        TakeHit();
+    }
+
+    void TakeHit()
+    {
+        if (!isSlime || isDefeated) return;
+        hitsLeft--;
+        if (hitsLeft <= 0)
+        {
+            isDefeated = true;
+            Debug.Log("Scary slime defeated! A medkit dropped!");
+            // A medkit drops where the slime popped — grab it and
+            // Dad is fully healed back to all 10 hearts!
+            MedKit.SpawnMedKit(transform.position);
+            gameObject.SetActive(false);
+        }
+    }
+
     // A spiked barrel hurts Dad on touch. A scary slime does NOT hurt
-    // Dad — it only bounces him gently, like before.
+    // Dad — if Dad lands on top of it, that is a stomp and the slime
+    // takes a hit; otherwise it only bounces him gently, like before.
     void OnCollisionEnter(Collision collision)
     {
-        if (isSlime) return;
         var dadKnight = collision.gameObject.GetComponent<DadKnight>();
-        if (dadKnight != null) dadKnight.TakeHit();
+        if (dadKnight == null) return;
+        if (isSlime)
+        {
+            // Dad landing on top of the slime = a stomp!
+            if (collision.gameObject.transform.position.y > transform.position.y + 0.3f)
+                Stomp();
+            return;
+        }
+        dadKnight.TakeHit();
     }
 }
