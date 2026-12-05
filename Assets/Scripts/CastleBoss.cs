@@ -1,0 +1,202 @@
+using UnityEngine;
+
+/// <summary>
+/// Dad's Castle Rescue — the 5 boss kings.
+/// Every stage ends with a different boss wearing a golden crown.
+/// Dad beats a boss with a sword swing (SWORD button / X key) or by
+/// jumping on its head. Each hit takes away one heart from the boss.
+/// The door / win zone only opens after the boss is defeated AND
+/// all 4 golden keys in that stage are collected (see
+/// CastleLevelManager — it waits for both).
+///
+///   Stage 1 — Castle Gardens vs King Frog   (3 hits, hopping)
+///   Stage 2 — The Great Hall vs Lion King  (3 hits, prowling)
+///   Stage 3 — Tiger Jungle   vs Tiger King (4 hits, fast dashing)
+///   Stage 4 — The Castle Moat vs Shark King (4 hits, sliding / splashing)
+///   Stage 5 — The Dragon Tower vs Dragon King (5 hits, flying, fire puffs)
+/// </summary>
+public class CastleBoss : MonoBehaviour
+{
+    public enum BossKing
+    {
+        KingFrog,   // Stage 1 — Castle Gardens
+        LionKing,   // Stage 2 — The Great Hall
+        TigerKing,  // Stage 3 — Tiger Jungle
+        SharkKing,  // Stage 4 — The Castle Moat
+        DragonKing  // Stage 5 — The Dragon Tower
+    }
+
+    [Header("Which boss is this?")]
+    public BossKing king = BossKing.KingFrog;
+
+    [Header("Boss look")]
+    public string bossName = "King Frog";
+    public bool wearsGoldenCrown = true; // every boss king wears one!
+
+    [Header("Health — hearts shown in the name-and-hearts bar")]
+    public int hitsToBeat = 3;
+    public int hitsRemaining;
+
+    [Header("Movement")]
+    public float moveSpeed = 2f;
+    public float hopHeight = 1.5f;      // King Frog
+    public float dashSpeed = 6f;        // Tiger King
+    public float flyHeight = 3f;        // Dragon King
+    public float firePuffEverySeconds = 2f; // Dragon King
+
+    public bool IsDefeated { get; private set; }
+
+    float moveTimer;
+    float fireTimer;
+    bool movingRight = true;
+
+    void Start()
+    {
+        // Hits per boss, exactly as the player asked for:
+        // Frog 3, Lion 3, Tiger 4, Shark 4, Dragon 5.
+        switch (king)
+        {
+            case BossKing.KingFrog:  hitsToBeat = 3; bossName = "King Frog";   break;
+            case BossKing.LionKing:  hitsToBeat = 3; bossName = "Lion King";   break;
+            case BossKing.TigerKing: hitsToBeat = 4; bossName = "Tiger King";  break;
+            case BossKing.SharkKing: hitsToBeat = 4; bossName = "Shark King";  break;
+            case BossKing.DragonKing: hitsToBeat = 5; bossName = "Dragon King"; break;
+        }
+        hitsRemaining = hitsToBeat;
+        IsDefeated = false;
+        UpdateHealthBar();
+    }
+
+    void Update()
+    {
+        if (IsDefeated) return;
+        moveTimer += Time.deltaTime;
+
+        switch (king)
+        {
+            case BossKing.KingFrog:
+                Hop(); // big hops back and forth
+                break;
+            case BossKing.LionKing:
+                Prowl(); // slow, proud prowling
+                break;
+            case BossKing.TigerKing:
+                Dash(); // fast dashes, then a pause
+                break;
+            case BossKing.SharkKing:
+                SlideAndSplash(); // slides along the moat, splashing
+                break;
+            case BossKing.DragonKing:
+                Fly(); // flies up high, puffs little fires
+                fireTimer += Time.deltaTime;
+                if (fireTimer >= firePuffEverySeconds)
+                {
+                    fireTimer = 0f;
+                    FirePuff();
+                }
+                break;
+        }
+    }
+
+    void Hop()
+    {
+        // Hop every second: up, then sideways.
+        if (moveTimer >= 1f)
+        {
+            moveTimer = 0f;
+            movingRight = !movingRight;
+            transform.position += Vector3.up * hopHeight;
+            transform.position += (movingRight ? Vector3.right : Vector3.left) * moveSpeed * 0.5f;
+        }
+    }
+
+    void Prowl()
+    {
+        transform.position += (movingRight ? Vector3.right : Vector3.left) * moveSpeed * Time.deltaTime;
+        if (moveTimer >= 3f) { moveTimer = 0f; movingRight = !movingRight; }
+    }
+
+    void Dash()
+    {
+        // Dash fast for 1 second, rest for 1 second, then turn around.
+        float phase = moveTimer % 2f;
+        if (phase < 1f)
+            transform.position += (movingRight ? Vector3.right : Vector3.left) * dashSpeed * Time.deltaTime;
+        else if (moveTimer >= 4f)
+        {
+            moveTimer = 0f;
+            movingRight = !movingRight;
+        }
+    }
+
+    void SlideAndSplash()
+    {
+        transform.position += (movingRight ? Vector3.right : Vector3.left) * moveSpeed * 1.5f * Time.deltaTime;
+        if (moveTimer >= 2f)
+        {
+            moveTimer = 0f;
+            movingRight = !movingRight;
+            Debug.Log(bossName + " splashes!"); // splash in the moat
+        }
+    }
+
+    void Fly()
+    {
+        // Float up and down high above Dad, drifting side to side.
+        float y = flyHeight + Mathf.Sin(Time.time) * 0.5f;
+        transform.position = new Vector3(
+            transform.position.x + (movingRight ? moveSpeed : -moveSpeed) * Time.deltaTime,
+            y, transform.position.z);
+        if (moveTimer >= 3f) { moveTimer = 0f; movingRight = !movingRight; }
+    }
+
+    void FirePuff()
+    {
+        // Little friendly fire puffs — they warn Dad, they do not hurt
+        // him on their own. Hook a puff prefab up here in the scene.
+        Debug.Log(bossName + " puffs a little fire!");
+    }
+
+    /// <summary>Called when Dad's sword swing (SWORD button / X key) hits the boss.</summary>
+    public void SwordHit()
+    {
+        TakeHit();
+    }
+
+    /// <summary>Called when Dad jumps on the boss's head.</summary>
+    public void Stomp()
+    {
+        TakeHit();
+    }
+
+    void TakeHit()
+    {
+        if (IsDefeated) return;
+        hitsRemaining--;
+        UpdateHealthBar();
+
+        if (hitsRemaining <= 0)
+        {
+            IsDefeated = true;
+            Debug.Log(bossName + " is defeated! The crown falls off!");
+            // Tell the level manager: this stage's boss is beaten.
+            // The door only opens when the keys are collected too.
+            if (CastleLevelManager.Instance != null)
+                CastleLevelManager.Instance.BossDefeated();
+        }
+    }
+
+    /// <summary>Name-and-hearts health bar, e.g. "King Frog ♥♥♥".</summary>
+    public string HealthBarText()
+    {
+        string hearts = "";
+        for (int i = 0; i < hitsRemaining; i++) hearts += "♥";
+        return bossName + " " + hearts;
+    }
+
+    void UpdateHealthBar()
+    {
+        // Hook your health-bar UI up here, e.g. bossHealthText.text = HealthBarText();
+        Debug.Log(HealthBarText());
+    }
+}
