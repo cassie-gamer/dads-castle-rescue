@@ -14,6 +14,8 @@ All 5 boss kings are now huge scary 3-D monsters, so scary they give you nightma
 
 **All creatures are scary too:** the slimes are dark fanged blobs with one giant glowing eye and spikes on their backs (they still only bounce Dad gently and never hurt him), and the barrels are spiked rolling barrels.
 
+**The monsters chase Dad around!** Once a boss fight starts, the boss stops pacing its arena and HUNTS Dad across the whole stage — King Frog hops after him, the Lion King prowls toward him and pounces, the Tiger King's super-dash is aimed right at Dad, the Shark King slides after him, and the Nightmare Dragon King flies after him. The scary slimes chase too: when Dad gets near one, it hops toward him and turns its giant glowing eye on him. Run, Dad, run!
+
 Gameplay stays the same: 5 stages, 4 keys per stage (20 in all), hearts, shields, sword swing or jump-on-head boss battles, and the door only opens after the keys are collected AND the boss is defeated.
 
 ## Story
@@ -39,7 +41,8 @@ The door to the next stage — and the win zone at the top — only opens after 
 - **Sword:** SWORD button, or the X key — swing at a boss to take away one of its hearts
 - **Jump on a boss's head:** that takes away one heart too!
 - **Dodge:** spiked rolling barrels — they cost Dad a heart if they bump him
-- **Scary slimes:** dark fanged blobs with one giant glowing eye and spikes on their backs — they only bounce Dad gently and never hurt him
+- **Scary slimes:** dark fanged blobs with one giant glowing eye and spikes on their backs — they only bounce Dad gently and never hurt him, but when Dad gets close they hop after him and turn to face him
+- **Watch out — the monsters chase you!** Once a boss fight starts, the boss hunts Dad across the whole stage, so keep moving and strike back with your sword!
 - **Hearts:** grab them to heal a heart
 - **Magic shields:** grab one and Dad is protected for a while
 
@@ -59,9 +62,9 @@ At the top of the Dragon Tower, Dad finds light fury waving. Hugs, confetti, and
 - `Assets/Scripts/DadKnight.cs` — Dad runs, jumps, takes hits, heals, and cheers
 - `Assets/Scripts/KeyCollector.cs` — golden keys, hearts, and magic shields
 - `Assets/Scripts/BarrelHazard.cs` — rolling barrels and friendly bouncy slimes
-- `Assets/Scripts/CastleBoss.cs` — the 5 boss kings: King Frog (10 hits), Lion King (11 hits), Tiger King (12 hits), Shark King (13 hits), Nightmare Dragon King — Strongest of All (20 hits), now scary 3-D monsters, bigger and faster than ever
-- `Assets/Scripts/CastleBoss3D.cs` — huge scary 3-D boss monsters with glowing red eyes, fangs, horns, claws and roars; the Nightmare Dragon King is the biggest, fastest and strongest of all
-- `Assets/Scripts/ScaryCreatures3D.cs` — dark fanged slimes with a giant glowing eye and spiked barrels
+- `Assets/Scripts/CastleBoss.cs` — the 5 boss kings: King Frog (10 hits), Lion King (11 hits), Tiger King (12 hits), Shark King (13 hits), Nightmare Dragon King — Strongest of All (20 hits), now scary 3-D monsters, bigger and faster than ever — and once a boss fight starts, the boss chases Dad across the whole stage
+- `Assets/Scripts/CastleBoss3D.cs` — huge scary 3-D boss monsters with glowing red eyes, fangs, horns, claws and roars; the Nightmare Dragon King is the biggest, fastest and strongest of all — and the bosses chase Dad across the whole stage once the fight starts (frog hops after him, lion pounces, tiger's super-dash is aimed at Dad, shark slides after him, dragon flies after him)
+- `Assets/Scripts/ScaryCreatures3D.cs` — dark fanged slimes with a giant glowing eye and spiked barrels; the slimes chase Dad too — when he gets near, they hop toward him and turn to face him
 - `Assets/Scripts/CastleLevelManager.cs` — 5 stages, 4 keys per stage, boss battles, rescue and win, plus the full 3-D haunted castle scene (moonlight, fog, dead trees)
 
 ## Playable web version
