@@ -20,6 +20,8 @@ Gameplay stays the same: 5 stages, 4 keys per stage (20 in all), hearts, shields
 
 **Dad has full health with 10 hearts!** Dad now starts every game — and every retry — with all 10 hearts full, shown as 10 red hearts in the HUD, and heart pickups heal him up toward 10.
 
+**A medkit fully heals Dad!** (the user asked for it — they called it "Medicaid") After Dad defeats a creature, he gets a medkit that fully heals him back to all 10 hearts: defeating a boss king drops a medkit where the boss fell, and slimes can now be beaten too — 2 sword hits or 2 jump-on-head stomps and a slime pops, dropping a medkit as well. Walk into the medkit and Dad is healed all the way back to a full 10 hearts!
+
 ## Story
 
 Light fury is waiting at the top of the tallest castle tower, waving for help. Dad puts on his knight armour, grabs his sword, and climbs up to save her — through the Castle Gardens, across the Great Hall, through the Tiger Jungle, over the Castle Moat, and all the way up the Dragon Tower.
@@ -43,7 +45,8 @@ The door to the next stage — and the win zone at the top — only opens after 
 - **Sword:** SWORD button, or the X key — swing at a boss to take away one of its hearts
 - **Jump on a boss's head:** that takes away one heart too!
 - **Dodge:** spiked rolling barrels — they cost Dad a heart if they bump him
-- **Scary slimes:** dark fanged blobs with one giant glowing eye and spikes on their backs — they only bounce Dad gently and never hurt him, but when Dad gets close they hop after him and turn to face him
+- **Scary slimes:** dark fanged blobs with one giant glowing eye and spikes on their backs — they only bounce Dad gently and never hurt him, but when Dad gets close they hop after him and turn to face him. Dad can beat a slime now: 2 sword hits or 2 jump-on-head stomps and it pops, dropping a medkit!
+- **Medkit:** after Dad defeats a boss king or a slime, a medkit drops — grab it and Dad is fully healed back to all 10 hearts!
 - **Watch out — the monsters chase you!** Once a boss fight starts, the boss hunts Dad across the whole stage, so keep moving and strike back with your sword!
 - **Hearts:** grab them to heal a heart, up to a full 10 hearts — Dad starts every game and every retry with all 10 hearts full
 - **Magic shields:** grab one and Dad is protected for a while
@@ -61,12 +64,13 @@ At the top of the Dragon Tower, Dad finds light fury waving. Hugs, confetti, and
 
 ## Scripts
 
-- `Assets/Scripts/DadKnight.cs` — Dad runs, jumps, takes hits, heals, and cheers — now with full health: 10 hearts, starting full every game and every retry, and heart pickups heal up toward 10
+- `Assets/Scripts/DadKnight.cs` — Dad runs, jumps, takes hits, heals, and cheers — now with full health: 10 hearts, starting full every game and every retry, and heart pickups heal up toward 10; a medkit fully heals him back to all 10 hearts
+- `Assets/Scripts/MedKit.cs` — the medkit: after Dad defeats a boss king or a slime, a medkit drops where the creature fell; walk into it and Dad is fully healed back to all 10 hearts
 - `Assets/Scripts/KeyCollector.cs` — golden keys, hearts, and magic shields
 - `Assets/Scripts/BarrelHazard.cs` — rolling barrels and friendly bouncy slimes
 - `Assets/Scripts/CastleBoss.cs` — the 5 boss kings: King Frog (10 hits), Lion King (11 hits), Tiger King (12 hits), Shark King (13 hits), Nightmare Dragon King — Strongest of All (20 hits), now scary 3-D monsters, bigger and faster than ever — and once a boss fight starts, the boss chases Dad across the whole stage
 - `Assets/Scripts/CastleBoss3D.cs` — huge scary 3-D boss monsters with glowing red eyes, fangs, horns, claws and roars; the Nightmare Dragon King is the biggest, fastest and strongest of all — and the bosses chase Dad across the whole stage once the fight starts (frog hops after him, lion pounces, tiger's super-dash is aimed at Dad, shark slides after him, dragon flies after him)
-- `Assets/Scripts/ScaryCreatures3D.cs` — dark fanged slimes with a giant glowing eye and spiked barrels; the slimes chase Dad too — when he gets near, they hop toward him and turn to face him
+- `Assets/Scripts/ScaryCreatures3D.cs` — dark fanged slimes with a giant glowing eye and spiked barrels; the slimes chase Dad too — when he gets near, they hop toward him and turn to face him; slimes can now be beaten with 2 sword hits or 2 stomps, and a defeated slime drops a medkit that fully heals Dad
 - `Assets/Scripts/CastleLevelManager.cs` — 5 stages, 4 keys per stage, boss battles, rescue and win, plus the full 3-D haunted castle scene (moonlight, fog, dead trees)
 
 ## Playable web version
