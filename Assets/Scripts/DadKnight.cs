@@ -33,6 +33,15 @@ public class DadKnight : MonoBehaviour
     public float shieldTime = 5f;
     public bool hasShield;
 
+    [Header("The ending — carrying light fury")]
+    // During the new ending Dad grabs his daughter and she rides on
+    // his shoulders while he carries her to the castle front door.
+    // controlsLocked stops the player steering Dad while the ending
+    // plays out (EndingSequence moves him instead).
+    public bool controlsLocked;
+    public Transform shoulderAnchor; // where light fury sits while riding on Dad's shoulders
+    public bool carryingDaughter;
+
     [Header("Dad cheers")]
     public string[] dadCheers = {
         "I'm coming, light fury!",
@@ -55,6 +64,10 @@ public class DadKnight : MonoBehaviour
 
     void Update()
     {
+        // During the ending Dad is carried along by the scripted
+        // ending instead — the player does not steer him then.
+        if (controlsLocked) return;
+
         // Keyboard steering (touch buttons set moveInput instead).
         float keys = Input.GetAxisRaw("Horizontal");
         if (Mathf.Abs(keys) > 0.01f) moveInput = keys;
@@ -77,6 +90,12 @@ public class DadKnight : MonoBehaviour
 
     void FixedUpdate()
     {
+        // During the ending the EndingSequence moves Dad instead.
+        if (controlsLocked)
+        {
+            rb.velocity = Vector2.zero;
+            return;
+        }
         rb.velocity = new Vector2(moveInput * runSpeed, rb.velocity.y);
     }
 
@@ -145,6 +164,35 @@ public class DadKnight : MonoBehaviour
     {
         hasShield = true;
         shieldTimer = shieldTime;
+    }
+
+    /// <summary>
+    /// The new ending: Dad grabs his daughter and she rides on his
+    /// shoulders while he carries her to the castle front door.
+    /// Called by EndingSequence when Dad reaches light fury.
+    /// </summary>
+    public void CarryDaughter(Transform daughter)
+    {
+        carryingDaughter = true;
+        if (daughter == null) return;
+        if (shoulderAnchor != null)
+        {
+            daughter.SetParent(shoulderAnchor);
+            daughter.localPosition = Vector3.zero;
+        }
+        else
+        {
+            // No shoulder anchor in the scene — keep her just above Dad.
+            daughter.SetParent(transform);
+            daughter.localPosition = new Vector3(0f, 1.2f, 0f);
+        }
+    }
+
+    /// <summary>Light fury hops off Dad's shoulders (after they walk out).</summary>
+    public void StopCarryingDaughter(Transform daughter)
+    {
+        carryingDaughter = false;
+        if (daughter != null) daughter.SetParent(null);
     }
 
     public string RandomCheer()
