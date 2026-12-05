@@ -15,9 +15,14 @@ public class DadKnight : MonoBehaviour
     public float jumpForce = 13f;
     public float coyoteTime = 0.12f;
 
-    [Header("Health")]
-    public int maxHearts = 3;
-    public int hearts = 3;
+    [Header("Health — FULL health, 10 hearts!")]
+    // Dad now has full health with 10 hearts, exactly as the player
+    // asked for: he starts every game — and every retry — with all
+    // 10 hearts full, and heart pickups heal him up toward 10.
+    // (Awake() sets hearts = maxHearts, so a level restart after
+    // losing all hearts also starts him back at a full 10.)
+    public int maxHearts = 10;
+    public int hearts = 10;
 
     [Header("Magic shield")]
     public float shieldTime = 5f;
