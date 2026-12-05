@@ -20,8 +20,11 @@ using UnityEngine.SceneManagement;
 /// jumping on its head.
 /// The door / win zone only opens after the keys are collected AND
 /// the boss is defeated. On the top of the Dragon Tower Dad finds
-/// light fury waving, and the game ends with hugs and a
-/// "Best Dad in the Whole Kingdom!" trophy.
+/// light fury waving, and the new ending plays (see EndingSequence.cs):
+/// light fury climbs down from the tower, Dad grabs his daughter
+/// (she rides on his shoulders), he carries her to the castle front
+/// door, the door slides open, they walk out together, and then
+/// THE END appears with the "Best Dad in the Whole Kingdom!" trophy.
 /// STAGE 5 HEARTS: in Stage 5 (The Dragon Tower) Dad gets 15 hearts
 /// instead of 10 — his max health rises to 15, full, when Stage 5
 /// loads, and heart pickups and medkits heal up to 15 there.
@@ -54,6 +57,9 @@ public class CastleLevelManager : MonoBehaviour
     public bool bossDefeated;
     public bool doorOpen;
     public bool levelComplete;
+
+    [Header("The ending (Stage 5)")]
+    public EndingSequence endingSequence; // plays the new ending — Dad grabs light fury, carries her to the front door, they walk out, THE END
 
     void Awake()
     {
@@ -137,9 +143,21 @@ public class CastleLevelManager : MonoBehaviour
 
     void WinGame()
     {
-        // Show the win screen: hugs, confetti and the trophy.
-        // Hook your win UI up here, e.g. winPanel.SetActive(true).
-        Debug.Log("Best Dad in the Whole Kingdom! Dad rescued light fury!");
+        // The new ending! Light fury climbs down from the tower,
+        // Dad grabs his daughter (she rides on his shoulders), he
+        // carries her to the castle front door, the door slides open,
+        // they walk out together — and then THE END appears with the
+        // "Best Dad in the Whole Kingdom!" trophy.
+        if (endingSequence == null) endingSequence = FindObjectOfType<EndingSequence>();
+        if (endingSequence != null)
+        {
+            endingSequence.PlayEnding();
+        }
+        else
+        {
+            // No ending sequence in the scene — fall back to the old win screen.
+            Debug.Log("Best Dad in the Whole Kingdom! Dad rescued light fury!");
+        }
     }
 
     public void RestartLevel()
