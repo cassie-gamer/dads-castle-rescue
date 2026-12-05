@@ -24,6 +24,11 @@ using UnityEngine;
 /// his sword or by jumping on their heads; the Dragon King swoops
 /// low enough for Dad to reach him.
 ///
+/// MEDKIT! (the user asked for it — they called it "Medicaid")
+/// After Dad defeats a boss king, a medkit drops where the boss
+/// fell. Grab it and Dad is FULLY healed back to all 10 hearts!
+/// Slimes drop a medkit too when Dad beats them (see ScaryCreatures3D).
+///
 /// THE MONSTERS CHASE DAD! (the user asked for it)
 /// Once a boss fight starts, the boss stops pacing its arena and
 /// HUNTS Dad across the whole stage: King Frog hops after him, the
@@ -330,6 +335,9 @@ public class CastleBoss : MonoBehaviour
         {
             IsDefeated = true;
             Debug.Log(bossName + " is defeated! The crown falls off!");
+            // A medkit drops where the boss fell — grab it and Dad is
+            // fully healed back to all 10 hearts!
+            MedKit.SpawnMedKit(transform.position);
             // Tell the level manager: this stage's boss is beaten.
             // The door only opens when the keys are collected too.
             if (CastleLevelManager.Instance != null)
