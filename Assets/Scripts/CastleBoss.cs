@@ -12,11 +12,17 @@ using UnityEngine;
 /// all 4 golden keys in that stage are collected (see
 /// CastleLevelManager — it waits for both).
 ///
-///   Stage 1 — Castle Gardens vs King Frog   (3 hits, hopping)
-///   Stage 2 — The Great Hall vs Lion King  (3 hits, prowling)
-///   Stage 3 — Tiger Jungle   vs Tiger King (4 hits, fast dashing)
-///   Stage 4 — The Castle Moat vs Shark King (4 hits, sliding / splashing)
-///   Stage 5 — The Dragon Tower vs Dragon King (5 hits, flying, fire puffs)
+///   Stage 1 — Castle Gardens vs King Frog   (10 hits, hopping)
+///   Stage 2 — The Great Hall vs Lion King  (11 hits, prowling)
+///   Stage 3 — Tiger Jungle   vs Tiger King (12 hits, fast dashing)
+///   Stage 4 — The Castle Moat vs Shark King (13 hits, sliding / splashing)
+///   Stage 5 — The Dragon Tower vs Nightmare Dragon King — Strongest of All
+///              (20 hits, flying, fire puffs)
+/// ALL the animal bosses are now stronger than ever — bigger and
+/// faster — and the Nightmare Dragon King is the strongest of all,
+/// stronger than anything else. Dad can still beat them all with
+/// his sword or by jumping on their heads; the Dragon King swoops
+/// low enough for Dad to reach him.
 /// </summary>
 public class CastleBoss : MonoBehaviour
 {
@@ -48,7 +54,7 @@ public class CastleBoss : MonoBehaviour
     public AudioClip roarClip;      // scary roar when the fight starts
 
     [Header("Health — hearts shown in the name-and-hearts bar")]
-    public int hitsToBeat = 3;
+    public int hitsToBeat = 10; // set per boss in Start(): 10 / 11 / 12 / 13 / 20
     public int hitsRemaining;
 
     [Header("Movement")]
@@ -66,19 +72,21 @@ public class CastleBoss : MonoBehaviour
 
     void Start()
     {
-        // Hits per boss, exactly as the player asked for:
-        // Frog 3, Lion 3, Tiger 4, Shark 4, Dragon 5.
+        // Hits per boss, exactly as the player asked for —
+        // the animals are stronger than ever, and the dragon is
+        // the strongest of all: Frog 10, Lion 11, Tiger 12,
+        // Shark 13, Nightmare Dragon King 20.
         // Scary 3-D traits, exactly as the player asked for:
         // Frog: bulging red eyes + needle teeth. Lion: spiked mane + fangs.
         // Tiger: saber fangs + dash. Shark: 3 rows of razor teeth.
         // Dragon: colossal, flying, horns, torn wings, glowing fire nostrils.
         switch (king)
         {
-            case BossKing.KingFrog:  hitsToBeat = 3; bossName = "King Frog";   rowsOfTeeth = 1; break;
-            case BossKing.LionKing:  hitsToBeat = 3; bossName = "Lion King";   hasSpikedMane = true; rowsOfTeeth = 1; break;
-            case BossKing.TigerKing: hitsToBeat = 4; bossName = "Tiger King";  rowsOfTeeth = 1; break;
-            case BossKing.SharkKing: hitsToBeat = 4; bossName = "Shark King";  rowsOfTeeth = 3; break;
-            case BossKing.DragonKing: hitsToBeat = 5; bossName = "Dragon King"; hasHorns = true; hasWings = true; rowsOfTeeth = 2; break;
+            case BossKing.KingFrog:  hitsToBeat = 10; bossName = "King Frog";   rowsOfTeeth = 1; moveSpeed = 3f; scaryScale = 3.5f; break;
+            case BossKing.LionKing:  hitsToBeat = 11; bossName = "Lion King";   hasSpikedMane = true; rowsOfTeeth = 1; moveSpeed = 3.5f; scaryScale = 3.5f; break;
+            case BossKing.TigerKing: hitsToBeat = 12; bossName = "Tiger King";  rowsOfTeeth = 1; dashSpeed = 9f; scaryScale = 4f; break;
+            case BossKing.SharkKing: hitsToBeat = 13; bossName = "Shark King";  rowsOfTeeth = 3; moveSpeed = 4f; scaryScale = 4f; break;
+            case BossKing.DragonKing: hitsToBeat = 20; bossName = "Nightmare Dragon King — Strongest of All"; hasHorns = true; hasWings = true; rowsOfTeeth = 2; moveSpeed = 5f; scaryScale = 5f; flyHeight = 1.8f; break;
         }
         hitsRemaining = hitsToBeat;
         IsDefeated = false;
@@ -165,7 +173,9 @@ public class CastleBoss : MonoBehaviour
 
     void Fly()
     {
-        // Float up and down high above Dad, drifting side to side.
+        // The Nightmare Dragon King is huge and fast, but he swoops
+        // LOW — down to about Dad's height — so Dad can still reach
+        // him with sword swings and jump-on-head stomps.
         float y = flyHeight + Mathf.Sin(Time.time) * 0.5f;
         transform.position = new Vector3(
             transform.position.x + (movingRight ? moveSpeed : -moveSpeed) * Time.deltaTime,
@@ -223,3 +233,4 @@ public class CastleBoss : MonoBehaviour
         Debug.Log(HealthBarText());
     }
 }
+
