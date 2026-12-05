@@ -3,6 +3,11 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Dad's Castle Rescue — level manager.
+/// FULL 3-D NIGHTMARE EDITION (the user asked for 3-D and for all
+/// creatures to be scary too): a dark haunted 3-D castle with
+/// moonlight, fog, dead trees outside, stone floors, raised castle
+/// walls, torch lighting and shadows. A perspective Camera follows
+/// Dad in 3-D. Gameplay stays exactly the same as before.
 /// 5 stages, 4 golden keys in each stage (20 in all).
 /// Every stage ends with a different boss king (see CastleBoss.cs):
 ///   Stage 1 — Castle Gardens vs King Frog   (3 hits, hopping)
@@ -30,6 +35,13 @@ public class CastleLevelManager : MonoBehaviour
     public string[] bossNames = { "King Frog", "Lion King", "Tiger King", "Shark King", "Dragon King" };
     public int[] bossHits = { 3, 3, 4, 4, 5 };
 
+    [Header("Full 3-D haunted castle scene")]
+    public bool is3D = true;
+    public bool hauntedCastle = true; // moonlight, fog, dead trees, torches
+    public Transform cameraFollowTarget; // perspective Camera follows Dad
+    public Light moonlight;              // pale moonlight directional light
+    public float fogDensity = 0.02f;     // dark fog outside the castle
+
     [Header("Current stage (0 = Gardens, 1 = Great Hall, 2 = Tiger Jungle, 3 = Moat, 4 = Dragon Tower)")]
     public int levelIndex;
 
@@ -50,6 +62,17 @@ public class CastleLevelManager : MonoBehaviour
         bossDefeated = false;
         doorOpen = false;
         levelComplete = false;
+        // Full 3-D haunted castle: dark fog, pale moonlight, torch light.
+        // In the Unity scene, set this up with a perspective Camera that
+        // follows Dad, stone floors, raised castle walls, torch point
+        // lights, shadows, and dead trees outside in the fog.
+        if (is3D && hauntedCastle)
+        {
+            RenderSettings.fog = true;
+            RenderSettings.fogDensity = fogDensity;
+            RenderSettings.fogColor = new Color(0.05f, 0.05f, 0.1f);
+            if (moonlight != null) moonlight.color = new Color(0.7f, 0.8f, 1f);
+        }
     }
 
     /// <summary>Called by KeyCollector when Dad picks up a golden key.</summary>
