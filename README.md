@@ -55,7 +55,7 @@ The door to the next stage — and the win zone at the top — only opens after 
 
 ## The ending
 
-At the top of the Dragon Tower, Dad finds light fury waving. Hugs, confetti, and a trophy: **"Best Dad in the Whole Kingdom!"**
+At the top of the Dragon Tower, Dad finds light fury waving — and the new ending plays! Light fury climbs down from the top of the tower, Dad runs to her and grabs his daughter (she rides on his shoulders!), he carries her to the castle front door, the door slides open, and they walk out together. Then a big **THE END** screen appears with the trophy: **"Best Dad in the Whole Kingdom!"** — and a Play Again button to start the rescue over.
 
 ## How to play it in Unity on Windows
 
@@ -66,14 +66,15 @@ At the top of the Dragon Tower, Dad finds light fury waving. Hugs, confetti, and
 
 ## Scripts
 
-- `Assets/Scripts/DadKnight.cs` — Dad runs, jumps, takes hits, heals, and cheers — now with full health: 10 hearts, starting full every game and every retry, and heart pickups heal up toward 10; a medkit fully heals him back to all his hearts; in Stage 5 he gets 15 hearts instead, full, and heart pickups and medkits heal up to 15 there
+- `Assets/Scripts/EndingSequence.cs` — the new ending: after Dad beats the Nightmare Dragon King, light fury climbs down from the top of the tower, Dad grabs his daughter (she rides on his shoulders), he carries her to the castle front door, the door slides open, they walk out together, and then THE END appears with the "Best Dad in the Whole Kingdom!" trophy and a Play Again button
+- `Assets/Scripts/DadKnight.cs` — Dad runs, jumps, takes hits, heals, and cheers — now with full health: 10 hearts, starting full every game and every retry, and heart pickups heal up toward 10; a medkit fully heals him back to all his hearts; in Stage 5 he gets 15 hearts instead, full, and heart pickups and medkits heal up to 15 there; and in the ending he can carry light fury on his shoulders (his controls lock while the ending plays)
 - `Assets/Scripts/MedKit.cs` — the medkit: after Dad defeats a boss king or a slime, a medkit drops where the creature fell; walk into it and Dad is fully healed back to all his hearts (10 hearts — or 15 hearts in Stage 5)
 - `Assets/Scripts/KeyCollector.cs` — golden keys, hearts, and magic shields
 - `Assets/Scripts/BarrelHazard.cs` — rolling barrels and friendly bouncy slimes
 - `Assets/Scripts/CastleBoss.cs` — the 5 boss kings: King Frog (10 hits), Lion King (11 hits), Tiger King (12 hits), Shark King (13 hits), Nightmare Dragon King — Strongest of All (20 hits), now scary 3-D monsters, bigger and faster than ever — and once a boss fight starts, the boss chases Dad across the whole stage
 - `Assets/Scripts/CastleBoss3D.cs` — huge scary 3-D boss monsters with glowing red eyes, fangs, horns, claws and roars; the Nightmare Dragon King is the biggest, fastest and strongest of all — and the bosses chase Dad across the whole stage once the fight starts (frog hops after him, lion pounces, tiger's super-dash is aimed at Dad, shark slides after him, dragon flies after him)
 - `Assets/Scripts/ScaryCreatures3D.cs` — dark fanged slimes with a giant glowing eye and spiked barrels; the slimes chase Dad too — when he gets near, they hop toward him and turn to face him; slimes can now be beaten with 2 sword hits or 2 stomps, and a defeated slime drops a medkit that fully heals Dad
-- `Assets/Scripts/CastleLevelManager.cs` — 5 stages, 4 keys per stage, boss battles, rescue and win, plus the full 3-D haunted castle scene (moonlight, fog, dead trees) — and in Stage 5 (The Dragon Tower) Dad gets 15 hearts instead of 10, full, with heart pickups and medkits healing up to 15 there
+- `Assets/Scripts/CastleLevelManager.cs` — 5 stages, 4 keys per stage, boss battles, rescue and win, plus the full 3-D haunted castle scene (moonlight, fog, dead trees) — and in Stage 5 (The Dragon Tower) Dad gets 15 hearts instead of 10, full, with heart pickups and medkits healing up to 15 there; when Dad wins Stage 5 it starts the new ending (EndingSequence): light fury climbs down, Dad carries her to the front door, they walk out together, THE END
 
 ## Playable web version
 
