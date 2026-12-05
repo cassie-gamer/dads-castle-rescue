@@ -23,6 +23,13 @@ using UnityEngine;
 /// stronger than anything else. Dad can still beat them all with
 /// his sword or by jumping on their heads; the Dragon King swoops
 /// low enough for Dad to reach him.
+///
+/// THE MONSTERS CHASE DAD! (the user asked for it)
+/// Once a boss fight starts, the boss stops pacing its arena and
+/// HUNTS Dad across the whole stage: King Frog hops after him, the
+/// Lion King prowls toward him, the Tiger King's super-dash is aimed
+/// right at Dad, the Shark King slides after him, and the Nightmare
+/// Dragon King flies after him. Run, Dad, run!
 /// </summary>
 public class CastleBoss : MonoBehaviour
 {
@@ -64,11 +71,17 @@ public class CastleBoss : MonoBehaviour
     public float flyHeight = 3f;        // Dragon King
     public float firePuffEverySeconds = 2f; // Dragon King
 
+    [Header("Chase Dad!")]
+    public float chaseSpeed = 3.5f;     // how fast the boss hunts Dad
+    public float fightStartDistance = 10f; // the fight starts when Dad gets this close
+    public bool isChasing = false;      // true once the fight has started
+
     public bool IsDefeated { get; private set; }
 
     float moveTimer;
     float fireTimer;
     bool movingRight = true;
+    Transform dad; // Dad the Brave Knight — the boss chases HIM!
 
     void Start()
     {
@@ -82,14 +95,17 @@ public class CastleBoss : MonoBehaviour
         // Dragon: colossal, flying, horns, torn wings, glowing fire nostrils.
         switch (king)
         {
-            case BossKing.KingFrog:  hitsToBeat = 10; bossName = "King Frog";   rowsOfTeeth = 1; moveSpeed = 3f; scaryScale = 3.5f; break;
-            case BossKing.LionKing:  hitsToBeat = 11; bossName = "Lion King";   hasSpikedMane = true; rowsOfTeeth = 1; moveSpeed = 3.5f; scaryScale = 3.5f; break;
-            case BossKing.TigerKing: hitsToBeat = 12; bossName = "Tiger King";  rowsOfTeeth = 1; dashSpeed = 9f; scaryScale = 4f; break;
-            case BossKing.SharkKing: hitsToBeat = 13; bossName = "Shark King";  rowsOfTeeth = 3; moveSpeed = 4f; scaryScale = 4f; break;
-            case BossKing.DragonKing: hitsToBeat = 20; bossName = "Nightmare Dragon King — Strongest of All"; hasHorns = true; hasWings = true; rowsOfTeeth = 2; moveSpeed = 5f; scaryScale = 5f; flyHeight = 1.8f; break;
+            case BossKing.KingFrog:  hitsToBeat = 10; bossName = "King Frog";   rowsOfTeeth = 1; moveSpeed = 3f; chaseSpeed = 3.5f; scaryScale = 3.5f; break;
+            case BossKing.LionKing:  hitsToBeat = 11; bossName = "Lion King";   hasSpikedMane = true; rowsOfTeeth = 1; moveSpeed = 3.5f; chaseSpeed = 4f; scaryScale = 3.5f; break;
+            case BossKing.TigerKing: hitsToBeat = 12; bossName = "Tiger King";  rowsOfTeeth = 1; dashSpeed = 9f; chaseSpeed = 5f; scaryScale = 4f; break;
+            case BossKing.SharkKing: hitsToBeat = 13; bossName = "Shark King";  rowsOfTeeth = 3; moveSpeed = 4f; chaseSpeed = 4.5f; scaryScale = 4f; break;
+            case BossKing.DragonKing: hitsToBeat = 20; bossName = "Nightmare Dragon King — Strongest of All"; hasHorns = true; hasWings = true; rowsOfTeeth = 2; moveSpeed = 5f; chaseSpeed = 5.5f; scaryScale = 5f; flyHeight = 1.8f; break;
         }
         hitsRemaining = hitsToBeat;
         IsDefeated = false;
+        // Find Dad — the boss will chase him once the fight starts.
+        var dadObject = GameObject.FindWithTag("Player");
+        if (dadObject != null) dad = dadObject.transform;
         // Make the boss huge in 3-D, and let out a scary roar.
         if (isScary3D) transform.localScale = Vector3.one * scaryScale;
         var roar = GetComponent<AudioSource>();
@@ -98,11 +114,49 @@ public class CastleBoss : MonoBehaviour
         UpdateHealthBar();
     }
 
+    /// <summary>
+    /// Call this when the boss fight starts (e.g. from
+    /// CastleLevelManager when Dad enters the arena). The boss stops
+    /// pacing and starts HUNTING Dad across the whole stage!
+    /// </summary>
+    public void StartFight()
+    {
+        if (IsDefeated || isChasing) return;
+        isChasing = true;
+        Debug.Log(bossName + " is CHASING Dad! Run, Dad, run!");
+        var roar = GetComponent<AudioSource>();
+        if (roar != null && roarClip != null) roar.PlayOneShot(roarClip);
+    }
+
     void Update()
     {
         if (IsDefeated) return;
         moveTimer += Time.deltaTime;
 
+        // The fight starts on its own when Dad gets close, even if
+        // nothing called StartFight() — the monsters want to chase!
+        if (!isChasing && dad != null &&
+            Vector3.Distance(transform.position, dad.position) <= fightStartDistance)
+        {
+            StartFight();
+        }
+
+        if (isChasing)
+        {
+            ChaseDad();
+            if (king == BossKing.DragonKing)
+            {
+                fireTimer += Time.deltaTime;
+                if (fireTimer >= firePuffEverySeconds)
+                {
+                    fireTimer = 0f;
+                    FirePuff();
+                }
+            }
+            return;
+        }
+
+        // Before the fight starts, the boss just paces its arena.
         switch (king)
         {
             case BossKing.KingFrog:
@@ -125,6 +179,70 @@ public class CastleBoss : MonoBehaviour
                     fireTimer = 0f;
                     FirePuff();
                 }
+                break;
+        }
+    }
+
+    /// <summary>
+    /// The boss HUNTS Dad across the whole stage — no more pacing!
+    /// Each boss chases in its own scary way.
+    /// </summary>
+    void ChaseDad()
+    {
+        if (dad == null) return;
+
+        // Face Dad, then move toward him.
+        Vector3 toDad = dad.position - transform.position;
+        float flatDistance = new Vector2(toDad.x, toDad.z).magnitude;
+        if (flatDistance > 0.01f)
+        {
+            Vector3 flatToDad = new Vector3(toDad.x, 0f, toDad.z).normalized;
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                Quaternion.LookRotation(flatToDad),
+                Time.deltaTime * 6f);
+        }
+
+        switch (king)
+        {
+            case BossKing.KingFrog:
+                // King Frog hops AFTER Dad — big hops, right at him!
+                if (moveTimer >= 0.7f)
+                {
+                    moveTimer = 0f;
+                    transform.position += Vector3.up * hopHeight;
+                    transform.position += new Vector3(toDad.x, 0f, toDad.z).normalized * chaseSpeed * 0.5f;
+                }
+                break;
+            case BossKing.LionKing:
+                // Lion King prowls straight toward Dad, faster and faster.
+                transform.position += new Vector3(toDad.x, 0f, toDad.z).normalized * chaseSpeed * Time.deltaTime;
+                break;
+            case BossKing.TigerKing:
+                // Tiger King's super-dash is AIMED AT DAD!
+                float phase = moveTimer % 2f;
+                if (phase < 1f)
+                    transform.position += new Vector3(toDad.x, 0f, toDad.z).normalized * dashSpeed * Time.deltaTime;
+                break;
+            case BossKing.SharkKing:
+                // Shark King slides after Dad, splashing all the way.
+                transform.position += new Vector3(toDad.x, 0f, toDad.z).normalized * chaseSpeed * 1.5f * Time.deltaTime;
+                if (moveTimer >= 2f)
+                {
+                    moveTimer = 0f;
+                    Debug.Log(bossName + " splashes after Dad!");
+                }
+                break;
+            case BossKing.DragonKing:
+                // The Nightmare Dragon King FLIES after Dad — but he
+                // still swoops LOW, down to about Dad's height, so Dad
+                // can reach him with sword swings and stomps.
+                float y = flyHeight + Mathf.Sin(Time.time) * 0.5f;
+                Vector3 chaseStep = new Vector3(toDad.x, 0f, toDad.z).normalized * chaseSpeed * Time.deltaTime;
+                transform.position = new Vector3(
+                    transform.position.x + chaseStep.x,
+                    y,
+                    transform.position.z + chaseStep.z);
                 break;
         }
     }
@@ -233,4 +351,3 @@ public class CastleBoss : MonoBehaviour
         Debug.Log(HealthBarText());
     }
 }
-
